@@ -1,6 +1,7 @@
 #include <string>
 #include <Arduino.h>
 #include <WiFi.h>
+#include <WebServer.h>
 #include <Adafruit_NeoPixel.h>
 #include <ESPmDNS.h>
 
@@ -9,14 +10,35 @@
 
 const char *ssid = "DAVE";
 const char *password = "Luci1976";
-const char* mdnsName = "HSS"
+const char* mdnsName = "HSS";
 bool flashingOn = false;
 bool flashingLedState = false;
 
-NetworkServer server(80);
+WebServer server(80);
 Adafruit_NeoPixel strip(LED_COUNT, LED_PIN, NEO_GRB + NEO_KHZ800);
 const uint32_t colorRed = strip.Color(255, 0, 0);
 const uint32_t colorOff = strip.Color(0, 0, 0);
+
+void handleRoot() {
+  String page = R"rawliteral(
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSS Control</title>
+</head>
+<body>
+  <h1>HSS LED Control</h1>
+
+  <button onclick="fetch('/on')">Start Flashing</button>
+  <button onclick="fetch('/off')">Stop Flashing</button>
+</body>
+</html>
+)rawliteral";
+  server.send(200, "text/html", page);
+}
+
 void setup() {
   // led  ring
   strip.begin();           
@@ -54,7 +76,16 @@ void setup() {
     Serial.println(".local/");
   }
 
- 
+  server.on("/", handleRoot);
+  server.on("/on", HTTP_GET, []() {
+    flashingOn = true;
+    server.send(200, "text/plain", "ON");
+  });
+
+  server.on("/off", HTTP_GET, []() {
+    flashingOn = false;
+    server.send(200, "text/plain", "OFF");
+  });
 
   server.begin();
 }
@@ -70,54 +101,7 @@ void loop() {
       strip.show();
       flashingLedState = false;
     }
-  NetworkClient client = server.accept();  // listen for incoming clients
-
-  if (client) {                     // if you get a client,
-    Serial.println("New Client.");  // print a message out the serial port
-    String currentLine = "";        // make a String to hold incoming data from the client
-    while (client.connected()) {    // loop while the client's connected
-      if (client.available()) {     // if there's bytes to read from the client,
-        char c = client.read();     // read a byte, then
-        Serial.write(c);            // print it out the serial monitor
-        if (c == '\n') {            // if the byte is a newline character
-
-          // if the current line is blank, you got two newline characters in a row.
-          // that's the end of the client HTTP request, so send a response:
-          if (currentLine.length() == 0) {
-            // HTTP headers always start with a response code (e.g. HTTP/1.1 200 OK)
-            // and a content-type so the client knows what's coming, then a blank line:
-            client.println("HTTP/1.1 200 OK");
-            client.println("Content-type:text/html");
-            client.println();
-
-            // the content of the HTTP response follows the header:
-            client.print("Click <a href=\"/H\">here</a> to turn the LED on pin 5 on.<br>");
-            client.print("Click <a href=\"/L\">here</a> to turn the LED on pin 5 off.<br>");
-
-            // The HTTP response ends with another blank line:
-            client.println();
-            // break out of the while loop:
-            break;
-          } else {  // if you got a newline, then clear currentLine:
-            currentLine = "";
-          }
-        } else if (c != '\r') {  // if you got anything else but a carriage return character,
-          currentLine += c;      // add it to the end of the currentLine
-        }
-
-        // Check to see if the client request was "GET /H" or "GET /L":
-        if (currentLine.endsWith("GET /H")) {
-          flashingOn = true; // GET /H turns the LED on
-        }
-        if (currentLine.endsWith("GET /L")) {
-          flashingOn = false;
-        }
-      }
-    }
-    // close the connection:
-    client.stop();
-    Serial.println("Client Disconnected.");
-  }
+  server.handleClient();
 }
 
 void flash(int wait) {

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSS Control</title>
+</head>
+<body>
+  <h1>HSS LED Control</h1>
+  <hr>
+ <div style="display: flex; align-items: center; gap: 12px;">
+  <button style="background-color: #48c95b; color: white; border-radius: 25px; padding: 10px 20px" onclick="toggle(this, '1st floor', document.getElementById('note1'))">
+    Call 1st floor
+  </button>
+  <span id="note1">...</span>
+</div>
+  <br><br>
+  <button style="background-color: #48c95b; color: white; border-radius: 25px; padding: 10px 20px" onclick="toggle(this, '2nd floor', document.getElementById('note2'))">
+    Call 2nd floor
+  </button>
+  <span id="note2">...</span>
+    <script>
+        function toggle(el, callname, note) {
+            const isCalling = el.dataset.calling === "true";
+
+            if (!isCalling) {
+                el.textContent = "Stop calling " + callname;
+                el.style.backgroundColor = "#ff0000";
+                el.dataset.calling = "true";
+                note.textContent = "Calling " + callname + "...";
+            } else {
+                el.textContent = "Call " + callname;
+                el.style.backgroundColor = "#48c95b";
+                el.dataset.calling = "false";
+                note.textContent = "Stopped calling " + callname;
+            }
+        }
+    </script>
+</body>
+</html>
