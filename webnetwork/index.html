@@ -8,33 +8,86 @@
 <body>
   <h1>HSS LED Control</h1>
   <hr>
- <div style="display: flex; align-items: center; gap: 12px;">
-  <button style="background-color: #48c95b; color: white; border-radius: 25px; padding: 10px 20px" onclick="toggle(this, '1st floor', document.getElementById('note1'))">
-    Call 1st floor
-  </button>
-  <span id="note1">...</span>
-</div>
-  <br><br>
-  <button style="background-color: #48c95b; color: white; border-radius: 25px; padding: 10px 20px" onclick="toggle(this, '2nd floor', document.getElementById('note2'))">
-    Call 2nd floor
-  </button>
-  <span id="note2">...</span>
-    <script>
-        function toggle(el, callname, note) {
-            const isCalling = el.dataset.calling === "true";
+  <div id="buttons"></div>
+  <script>
+        const floors = {};
+        function toggle(button, floor, note) {
+          const isCalling = button.dataset.calling === "true";
 
-            if (!isCalling) {
-                el.textContent = "Stop calling " + callname;
-                el.style.backgroundColor = "#ff0000";
-                el.dataset.calling = "true";
-                note.textContent = "Calling " + callname + "...";
-            } else {
-                el.textContent = "Call " + callname;
-                el.style.backgroundColor = "#48c95b";
-                el.dataset.calling = "false";
-                note.textContent = "Stopped calling " + callname;
-            }
+          if (!isCalling) {
+              updateButton(button, floor, note, true);
+              fetch("/call?floor=" + encodeURIComponent(floor));
+          } else {
+              updateButton(button, floor, note, false);
+              fetch("/stop");
+          }
         }
-    </script>
+        setInterval(async () => {
+            const response = await fetch("/stopcall");
+
+            if (response.status === 200) {
+                const callName = await response.text();
+                const floor = floors[callName];
+
+                if (floor && floor.button.dataset.calling === "true") {
+                  updateButton(floor.button, callName, floor.note, false);
+                }
+            }
+            
+        }, 500);
+        function addButton(floor) {
+          const container = document.getElementById("buttons");
+
+          if (document.getElementById("button-" + floor)) {
+              return;
+          }
+
+          const button = document.createElement("button");
+
+          button.id = "button-" + floor;
+          button.textContent = "Call " + floor;
+          button.style.backgroundColor = "#48c95b";
+          button.style.color = "white";
+          button.style.borderRadius = "25px";
+          button.style.padding = "10px 20px";
+
+          button.onclick = function() {
+              toggle(button, floor, note);
+          };
+
+          container.appendChild(button);
+          const note = document.createElement("span");
+
+          note.textContent = "...";
+          note.style.marginLeft = "12px";
+          container.appendChild(note);
+          floors[floor] = {
+            button: button,
+            note: note
+          };
+        }
+        async function updateFloors() {
+          const response = await fetch("/floors");
+          const floor = await response.text();
+          addButton(floor);
+        }
+
+      setInterval(updateFloors, 1000);
+
+      updateFloors();
+    function updateButton(button, floor, note, isCalling) {
+      button.dataset.calling = String(isCalling);
+
+      if (isCalling) {
+          button.textContent = "Stop calling " + floor;
+          button.style.backgroundColor = "#ff0000";
+          note.textContent = "Calling " + floor + "...";
+      } else {
+          button.textContent = "Call " + floor;
+          button.style.backgroundColor = "#48c95b";
+          note.textContent = "Stopped calling " + floor;
+      }
+    }
+  </script>
 </body>
 </html>

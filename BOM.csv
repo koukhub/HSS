@@ -1,0 +1,16 @@
+Part,Type,Quantity,Unit price (USD),Line total (USD),Link,Vendor,Funding,Notes,UNIT PRICE CZK,LINE TOTAL CZK
+ESP-32 Super Mini,Part,2,6.35,12.70,https://dratek.cz/arduino-platforma/232744-vyvojova-deska-esp32-c3-super-mini-wifi-bluetooth.html,dratek.cz,Grant,,"127,00 Kč","254,00 Kč"
+DFPlayer,Part,2,2.85,5.70,https://dratek.cz/arduino-platforma/4857-hlasovy-modul-s-integrovanym-mp3-prehravacem-dfplayer.html,dratek.cz,Grant,,"57,00 Kč","114,00 Kč"
+Speaker 3W 4Ω 40mm,Part,2,4.45,8.90,https://www.gme.cz/v/1497250/ls40n-17-r4-reproduktor,gme.cz,Grant,,"89,00 Kč","178,00 Kč"
+RGB LED Ring,Part,2,2.75,5.50,https://dratek.cz/arduino-platforma/7695-rgb-led-kruh-12-x-neopixel-ws2812b.html,dratek.cz,Grant,,"55,00 Kč","110,00 Kč"
+Button,Part,2,1.15,2.30,https://dratek.cz/arduino-platforma/5412-vodotesny-spinac-12mm-cerveny.html,dratek.cz,Grant,,"23,00 Kč","46,00 Kč"
+Battery box 18650,Part,2,0.80,1.60,https://dratek.cz/arduino-platforma/7500-bateriovy-box-1x18650-s-vodici.html,dratek.cz,Grant,,"16,00 Kč","32,00 Kč"
+Battery 18650,Part,2,10.60,21.20,https://dratek.cz/arduino-platforma/5127-baterie-18650-3-7v-2600-mah-inr18650.html,dratek.cz,Grant,,"212,00 Kč","424,00 Kč"
+Rocker switch,Part,2,0.30,0.60,https://dratek.cz/arduino-platforma/7699-kolebkovy-vypinac-ac-3a-250v.html,dratek.cz,Grant,,"6,00 Kč","12,00 Kč"
+Universal connection,Part,1,0.85,0.85,https://dratek.cz/arduino-platforma/1047-univerzalni-plosny-spoj-30mm-x-70mm.html,dratek.cz,Grant,,"17,00 Kč","17,00 Kč"
+Step up modul,Part,2,1.15,2.30,https://dratek.cz/arduino-platforma/1696-step-up-modul-napajeni-mt3608-2a-dc-dc.html,dratek.cz,Grant,,"23,00 Kč","46,00 Kč"
+Li-Ion charger,Part,2,1.00,2.00,https://dratek.cz/arduino-platforma/34679-nabijeci-deska-li-ion-baterii-usb-c.html,dratek.cz,Grant,,"20,00 Kč","40,00 Kč"
+mikroSD Card 16GB,Part,2,13.45,26.90,https://www.alza.cz/verbatim-premium-sdhc-sdxc?dq=255463,alza.cz,Grant,,"269,00 Kč","538,00 Kč"
+Cable,Part,1,0.40,0.40,https://dratek.cz/arduino-platforma/3023-dvojlinka-cyh-2x0-35-cernorudy.html,dratek.cz,Grant,,"8,00 Kč","8,00 Kč"
+Shipping,Shipping,2,3.45,6.90,,alza.cz+gme.cz,Grant,,"69,00 Kč","138,00 Kč"
+Total,,,,97.85,,,,,,
