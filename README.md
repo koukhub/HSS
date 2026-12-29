@@ -11,7 +11,7 @@ Now when you call them the device will ring and flash in your room.
 
 <img width="868" height="203" alt="image" src="https://github.com/user-attachments/assets/01d327bd-f9f7-4fce-a61f-313a5cbdc87f" />
 
-
+OnShape link: https://cad.onshape.com/documents/05779326dc646e686de28d10/w/26934e55d5d13410a8a640e7/e/ce3331d36842b46efc7094c7?renderMode=0&uiState=6b33beec54a3c81e2c6ed72c
 
 <img width="381" height="367" alt="Screenshot 2026-12-29 212447" src="https://github.com/user-attachments/assets/4c1676b6-77a6-4d91-9fdb-fa01bb8cbabb" />
 <img width="413" height="308" alt="Screenshot 2026-12-29 212415" src="https://github.com/user-attachments/assets/a0f345e0-4002-4770-acd4-0de1b5fd8de7" />
